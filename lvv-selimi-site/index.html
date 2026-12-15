@@ -195,43 +195,31 @@ a{color:inherit}
 @media(max-aspect-ratio:1/1){.hero.photo .veil{height:86%;background:linear-gradient(to top,rgba(22,32,28,.92) 0%,rgba(22,32,28,.75) 32%,rgba(22,32,28,.35) 62%,transparent)}}
 @media (max-width:900px){#lgs{display:none}}
 
-/* ---------- Navigation : effet bois (noyer huilé) à la place du verre métallique ---------- */
-.nav .logo,.nav .mr-surface,.nav.solid .mr-surface,.nav #navL{
+/* ---------- Navigation : bois clair (chêne) avec texte et icônes taillés dans la matière ---------- */
+.nav .logo,.nav .mr-surface,.nav.solid .mr-surface,.nav #navL,.lgs-surface,.lgs[data-lensed] .lgs-surface{
   background:
-    repeating-linear-gradient(91deg,rgba(38,20,8,0) 0 9px,rgba(38,20,8,.26) 9px 10px,rgba(255,216,150,.07) 10px 14px,rgba(38,20,8,0) 14px 23px),
-    repeating-linear-gradient(88.5deg,rgba(0,0,0,.14) 0 1px,transparent 1px 31px),
-    radial-gradient(120% 140% at 18% 0%,rgba(255,214,150,.16),transparent 60%),
-    linear-gradient(180deg,#80562f,#62401f 55%,#4f3219);
+    repeating-linear-gradient(91deg,rgba(60,32,10,0) 0 9px,rgba(60,32,10,.2) 9px 10px,rgba(255,226,180,.12) 10px 14px,rgba(60,32,10,0) 14px 23px),
+    repeating-linear-gradient(88.5deg,rgba(40,20,6,.12) 0 1px,transparent 1px 31px),
+    radial-gradient(120% 140% at 18% 0%,rgba(255,232,190,.22),transparent 60%),
+    linear-gradient(180deg,#bb8f5f,#a77b4a 55%,#97693b);
   -webkit-backdrop-filter:none;backdrop-filter:none;
-  box-shadow:inset 0 1px 0 rgba(255,226,172,.38),inset 0 -2px 0 rgba(30,15,5,.45),inset 0 0 0 1px rgba(30,15,5,.55),0 12px 22px -12px rgba(10,5,2,.7)}
-.nav .logo{border-radius:8px;color:#f7ecd6}
-.nav .logo .lgs-fx{display:none}
-.nav .logo .name{text-shadow:0 1px 0 rgba(25,12,4,.55)}
-.nav .logo small,.nav .logo .name small{color:rgba(247,236,214,.82)}
-.mrail{border-radius:8px}
-.mr-link{border-radius:6px;color:#f7ecd6}
-.mr-link .lgs-icon svg{filter:drop-shadow(0 1px 0 rgba(25,12,4,.5))}
-.mr-link.cur svg,.nav #navL a[href="#contact"] .lgs-icon,.nav #navL a[href^="tel"] .lgs-icon{color:#ecc983}
-.mr-link.open{background:rgba(236,201,131,.2);box-shadow:inset 0 0 0 1px rgba(236,201,131,.5)}
+  box-shadow:inset 0 1px 0 rgba(255,236,200,.55),inset 0 -2px 0 rgba(50,26,8,.4),inset 0 0 0 1px rgba(50,26,8,.5),0 12px 22px -12px rgba(10,5,2,.7)}
+.nav .logo{border-radius:8px;color:#2a1608}
+.nav .logo .lgs-fx,.lgs-fx{display:none}
+.nav .logo .name{text-shadow:0 1px 0 rgba(255,234,196,.6),0 -1px 0 rgba(40,20,6,.28)}
+.nav .logo small,.nav .logo .name small{color:#2a1608;opacity:.88}
+.mrail,.lgs-rail{border-radius:8px}
+.mr-link,.lgs-link,.lgs-link[aria-current="true"]{border-radius:6px;color:#2a1608;text-shadow:0 1px 0 rgba(255,234,196,.6),0 -1px 0 rgba(40,20,6,.28)}
+.mr-link .lgs-icon svg,.lgs-icon svg{filter:drop-shadow(0 1px 0 rgba(255,234,196,.6)) drop-shadow(0 -1px 0 rgba(40,20,6,.3))}
+.lgs{--lgs-accent:#5a3208}
+.mr-link.cur svg,.nav #navL a[href="#contact"] .lgs-icon,.nav #navL a[href^="tel"] .lgs-icon{color:#5a3208}
+.mr-link.open{background:rgba(50,26,8,.16);box-shadow:inset 0 2px 4px rgba(50,26,8,.45),inset 0 0 0 1px rgba(50,26,8,.4)}
 .nav[class] #navL{border-radius:8px}
-.nav[class] #navL a{color:#f7ecd6;border-radius:6px}
-.nav[class] #navL a+a{box-shadow:0 -1px 0 rgba(236,201,131,.16)}
+.nav[class] #navL a{color:#2a1608;border-radius:6px;text-shadow:0 1px 0 rgba(255,234,196,.6),0 -1px 0 rgba(40,20,6,.28)}
+.nav[class] #navL a+a{box-shadow:0 -1px 0 rgba(50,26,8,.3),0 0 0 0 transparent,inset 0 1px 0 rgba(255,234,196,.6)}
 .nav.solid{background:#1f2e28}
-.lgs{--lgs-accent:#ecc983}
-.lgs-rail{border-radius:8px}
-.lgs-surface,.lgs[data-lensed] .lgs-surface{
-  background:
-    repeating-linear-gradient(91deg,rgba(38,20,8,0) 0 9px,rgba(38,20,8,.26) 9px 10px,rgba(255,216,150,.07) 10px 14px,rgba(38,20,8,0) 14px 23px),
-    repeating-linear-gradient(88.5deg,rgba(0,0,0,.14) 0 1px,transparent 1px 31px),
-    radial-gradient(120% 140% at 18% 0%,rgba(255,214,150,.16),transparent 60%),
-    linear-gradient(180deg,#80562f,#62401f 55%,#4f3219);
-  -webkit-backdrop-filter:none;backdrop-filter:none;
-  box-shadow:inset 0 1px 0 rgba(255,226,172,.38),inset 0 -2px 0 rgba(30,15,5,.45),inset 0 0 0 1px rgba(30,15,5,.55),0 12px 22px -12px rgba(10,5,2,.7)}
-.lgs-fx{display:none}
-.lgs-link{border-radius:6px;color:#f7ecd6}.lgs-link[aria-current="true"]{color:#f7ecd6}
-.lgs-icon svg{filter:drop-shadow(0 1px 0 rgba(25,12,4,.5))}
-.lgs-divider{background:rgba(236,201,131,.3)}
-.lgs-marker{border-radius:6px;background:rgba(236,201,131,.2);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 2px 4px rgba(25,12,4,.5),inset 0 0 0 1px rgba(236,201,131,.55)}
+.lgs-divider{background:rgba(50,26,8,.45);box-shadow:1px 0 0 rgba(255,234,196,.6)}
+.lgs-marker{border-radius:6px;background:rgba(50,26,8,.14);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 2px 5px rgba(50,26,8,.55),inset 0 -1px 0 rgba(255,234,196,.6),inset 0 0 0 1px rgba(50,26,8,.4)}
 .lgs-marker::after{display:none}
 </style>
 <header class="nav">
