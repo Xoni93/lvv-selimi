@@ -288,7 +288,6 @@ a{color:inherit}
   <div class="stage">
     <svg id="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cuisine sur mesure qui se monte étape par étape"></svg>
     <div id="photos"></div>
-    <p class="credit" id="credit" hidden>Images d'illustration</p>
     <div class="veil"></div>
     <div class="copy">
       <div class="step on"><h1>Votre cuisine, comme on l'a dessinée ensemble.</h1><p>Mesurée, fabriquée et posée par deux frères, Valtrim et Valmir, à Annecy et alentours.</p></div>
@@ -941,7 +940,7 @@ const usePhotos=ETAPES_PHOTOS.every(Boolean);
 const phWrap=document.getElementById('photos');
 if(usePhotos){phWrap.innerHTML=ETAPES_PHOTOS.map((s,i)=>`<img class="ph" src="${esc(s)}" alt="${['Pièce vide avant le chantier','Caissons bas mis de niveau','Plans de travail, meubles hauts et îlot','Façades en chêne posées','Cuisine terminée et éclairée'][i]}" srcset="${ETAPES_HD(i+1)}" sizes="(max-aspect-ratio: 1/1) 100vh, max(100vw, 180vh)" decoding="async">`).join('');
   phWrap.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>{if(im.hasAttribute('srcset'))im.removeAttribute('srcset')}));const first=phWrap.querySelector('img');
-  const ok=()=>{svg.style.display='none';document.getElementById('credit').hidden=false;document.querySelector('.hero').classList.add('photo');frame()};
+  const ok=()=>{svg.style.display='none';document.querySelector('.hero').classList.add('photo');frame()};
   if(first.complete&&first.naturalWidth)setTimeout(ok,0);else first.addEventListener('load',ok,{once:true})}
 const PH=[...phWrap.querySelectorAll('img')];
 
