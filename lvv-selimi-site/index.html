@@ -222,6 +222,17 @@ a{color:inherit}
 .lgs-divider,.mr-div{background:rgba(20,9,2,.55);box-shadow:1px 0 0 rgba(255,226,172,.25)}
 .lgs-marker{border-radius:6px;background:rgba(20,9,2,.22);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 2px 5px rgba(20,9,2,.6),inset 0 -1px 0 rgba(255,226,172,.3),inset 0 0 0 1px rgba(20,9,2,.45)}
 .lgs-marker::after{display:none}
+
+/* ---------- Hero mobile : photos verticales 9:16, largeur complète ---------- */
+@media(max-aspect-ratio:1/1){
+.hero.photo .stage{background:#16201c}
+.hero.photo #photos{inset:-56px 0 auto 0;height:min(177.78vw,100%);-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
+.hero.photo .stage .ph{object-fit:cover;object-position:50% 0}
+}
+@media(max-aspect-ratio:1/1) and (max-width:600px){.hero .step .row{gap:8px;margin-top:20px}.hero .step .row .btn{padding:0 15px;font-size:14px;min-height:46px}}
+@media(max-width:380px){.hero .step .row .btn{padding:0 11px;font-size:13px}}
+@media(max-aspect-ratio:1/1) and (max-height:700px){.hero.photo .step h1,.hero.photo .step h2{font-size:30px;line-height:1.1}.hero.photo .step p{font-size:14px}}
+
 </style>
 <header class="nav">
   <a class="logo" href="#top" aria-label="LVV SELIMI, retour en haut"><span class="lgs-fx" aria-hidden="true"><span class="lgs-cone"></span><span class="lgs-glow"></span><span class="lgs-source"></span></span><span class="name">LVV SELIMI<small>Menuiserie de cuisines à Annecy</small></span></a>
@@ -280,7 +291,6 @@ a{color:inherit}
   <div class="stage">
     <svg id="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cuisine sur mesure qui se monte étape par étape"></svg>
     <div id="photos"></div>
-    <p class="credit" id="credit" hidden>Images d'illustration</p>
     <div class="veil"></div>
     <div class="copy">
       <div class="step on"><h1>Votre cuisine, comme on l'a dessinée ensemble.</h1><p>Mesurée, fabriquée et posée par deux frères, Valtrim et Valmir, à Annecy et alentours.</p></div>
@@ -931,9 +941,9 @@ const L=[document.getElementById('laser'),document.getElementById('laser2')];
 /* photos réelles si fournies */
 const usePhotos=ETAPES_PHOTOS.every(Boolean);
 const phWrap=document.getElementById('photos');
-if(usePhotos){phWrap.innerHTML=ETAPES_PHOTOS.map((s,i)=>`<img class="ph" src="${esc(s)}" alt="${['Pièce vide avant le chantier','Caissons bas mis de niveau','Plans de travail, meubles hauts et îlot','Façades en chêne posées','Cuisine terminée et éclairée'][i]}" srcset="${ETAPES_HD(i+1)}" sizes="(max-aspect-ratio: 1/1) 100vh, max(100vw, 180vh)" decoding="async">`).join('');
+if(usePhotos){phWrap.innerHTML=ETAPES_PHOTOS.map((s,i)=>`<picture><source media="(max-aspect-ratio: 1/1)" srcset="img/etape-${i+1}-m-900.webp 900w, img/etape-${i+1}-m-1400.webp 1400w" sizes="100vw"><img class="ph" src="${esc(s)}" alt="${['Pièce vide avant le chantier','Caissons bas mis de niveau','Plans de travail, meubles hauts et îlot','Façades en chêne posées','Cuisine terminée et éclairée'][i]}" srcset="${ETAPES_HD(i+1)}" sizes="(max-aspect-ratio: 1/1) 100vh, max(100vw, 180vh)" decoding="async"></picture>`).join('');
   phWrap.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>{if(im.hasAttribute('srcset'))im.removeAttribute('srcset')}));const first=phWrap.querySelector('img');
-  const ok=()=>{svg.style.display='none';document.getElementById('credit').hidden=false;document.querySelector('.hero').classList.add('photo');frame()};
+  const ok=()=>{svg.style.display='none';document.querySelector('.hero').classList.add('photo');frame()};
   if(first.complete&&first.naturalWidth)setTimeout(ok,0);else first.addEventListener('load',ok,{once:true})}
 const PH=[...phWrap.querySelectorAll('img')];
 
